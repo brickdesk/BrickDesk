@@ -82,6 +82,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           projectPath: apps/desktop
+          tauriScript: pnpm exec tauri
           tagName: ${{ github.ref_name }}
           releaseName: 'BrickDesk ${{ github.ref_name }}'
           releaseBody: 'BrickDesk（拼格）全平台客户端构建产物（Windows / macOS Apple Silicon & Intel / Linux / 浏览器侧边栏扩展）。'
