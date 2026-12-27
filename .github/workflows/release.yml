@@ -51,8 +51,6 @@ jobs:
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
-        with:
-          version: 10
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -71,7 +69,9 @@ jobs:
           workspaces: 'apps/desktop/src-tauri -> target'
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: |
+          pnpm config set registry https://registry.npmjs.org
+          pnpm install --frozen-lockfile
 
       - name: Build frontend packages
         run: pnpm --filter @brickdesk/core --filter @brickdesk/ui --filter @brickdesk/web build
@@ -98,8 +98,6 @@ jobs:
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
-        with:
-          version: 10
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -108,7 +106,9 @@ jobs:
           cache: pnpm
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: |
+          pnpm config set registry https://registry.npmjs.org
+          pnpm install --frozen-lockfile
 
       - name: Build browser extension
         run: pnpm --filter @brickdesk/core --filter @brickdesk/ui --filter @brickdesk/extension build
