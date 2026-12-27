@@ -1,0 +1,16 @@
+@import "tailwindcss";
+@source "../../../packages/ui/src";
+@import "@brickdesk/ui/theme.css";
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background: var(--solo-bg);
+  color: var(--solo-text);
+  font-family:
+    -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Noto Sans SC", "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}

@@ -1,0 +1,132 @@
+:root,
+[data-theme='dark'],
+.dark {
+  --solo-bg: #0b0c0e;
+  --solo-surface: #121418;
+  --solo-surface-elevated: #171a20;
+  --solo-surface-hover: #1d2129;
+  --solo-border: #232730;
+  --solo-border-strong: #323846;
+  --solo-text: #f3f4f6;
+  --solo-text-muted: #9ca3af;
+  --solo-text-subtle: #6b7280;
+  --solo-accent: #5e6ad2;
+  --solo-accent-soft: rgba(94, 106, 210, 0.16);
+  --solo-danger: #ef4444;
+  --solo-danger-soft: rgba(239, 68, 68, 0.14);
+  --solo-warning: #f59e0b;
+  --solo-warning-soft: rgba(245, 158, 11, 0.14);
+  --solo-success: #10b981;
+  --solo-success-soft: rgba(16, 185, 129, 0.14);
+  --solo-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  color-scheme: dark;
+}
+
+[data-theme='light'] {
+  --solo-bg: #f7f8fa;
+  --solo-surface: #ffffff;
+  --solo-surface-elevated: #fcfcfd;
+  --solo-surface-hover: #f1f3f6;
+  --solo-border: #e5e7eb;
+  --solo-border-strong: #d1d5db;
+  --solo-text: #111827;
+  --solo-text-muted: #4b5563;
+  --solo-text-subtle: #6b7280;
+  --solo-accent: #4f46e5;
+  --solo-accent-soft: rgba(79, 70, 229, 0.1);
+  --solo-danger: #dc2626;
+  --solo-danger-soft: rgba(220, 38, 38, 0.1);
+  --solo-warning: #d97706;
+  --solo-warning-soft: rgba(217, 119, 6, 0.1);
+  --solo-success: #059669;
+  --solo-success-soft: rgba(5, 150, 105, 0.1);
+  --solo-shadow: 0 12px 30px rgba(15, 23, 42, 0.1);
+  color-scheme: light;
+}
+
+@layer components {
+  .solo-kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.25rem;
+    height: 1.25rem;
+    padding: 0 0.35rem;
+    border-radius: 0.3rem;
+    font-family: inherit;
+    font-variant-numeric: tabular-nums;
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 1;
+    color: var(--solo-text-muted);
+    background: var(--solo-surface-elevated);
+    border: 1px solid var(--solo-border-strong);
+    box-shadow: 0 1px 0 var(--solo-border);
+  }
+
+  .solo-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: var(--solo-border-strong) transparent;
+  }
+
+  .solo-scroll::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .solo-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .solo-scroll::-webkit-scrollbar-thumb {
+    background: var(--solo-border-strong);
+    border-radius: 9999px;
+  }
+
+  .solo-scroll::-webkit-scrollbar-thumb:hover {
+    background: var(--solo-text-subtle);
+  }
+
+  .solo-input {
+    width: 100%;
+    border-radius: 0.5rem;
+    border: 1px solid var(--solo-border);
+    background: var(--solo-bg);
+    color: var(--solo-text);
+    font-size: 0.8125rem;
+    padding: 0.45rem 0.65rem;
+    outline: none;
+    transition: border-color 140ms ease, box-shadow 140ms ease;
+  }
+
+  .solo-input::placeholder {
+    color: var(--solo-text-subtle);
+  }
+
+  .solo-input:focus {
+    border-color: var(--solo-accent);
+    box-shadow: 0 0 0 2px var(--solo-accent-soft);
+  }
+
+  select.solo-input {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 2rem;
+    cursor: pointer;
+    background-color: var(--solo-surface-elevated);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%238b92a5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.6rem center;
+    background-size: 14px;
+  }
+
+  select.solo-input:hover {
+    border-color: var(--solo-border-strong);
+    background-color: var(--solo-surface-hover);
+  }
+
+  select.solo-input option {
+    background-color: var(--solo-surface-elevated);
+    color: var(--solo-text);
+  }
+}

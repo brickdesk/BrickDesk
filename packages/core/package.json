@@ -1,0 +1,49 @@
+{
+  "name": "@brickdesk/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "import": "./dist/index.js"
+    },
+    "./types": {
+      "types": "./src/types/blocks.ts",
+      "import": "./dist/types/blocks.js"
+    },
+    "./types/sync": {
+      "types": "./src/types/sync.ts",
+      "import": "./dist/types/sync.js"
+    },
+    "./db": {
+      "types": "./src/db/index.ts",
+      "import": "./dist/db/index.js"
+    },
+    "./sync": {
+      "types": "./src/sync/webdav.ts",
+      "import": "./dist/sync/webdav.js"
+    },
+    "./sync/self-hosted": {
+      "types": "./src/sync/self-hosted.ts",
+      "import": "./dist/sync/self-hosted.js"
+    },
+    "./utils": {
+      "types": "./src/utils/calculators.ts",
+      "import": "./dist/utils/calculators.js"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc -p tsconfig.build.json",
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\""
+  },
+  "dependencies": {
+    "dexie": "^4.0.11"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.2"
+  }
+}

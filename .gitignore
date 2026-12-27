@@ -1,0 +1,17 @@
+node_modules/
+.turbo/
+.wrangler/
+dist/
+dist-release/
+build/
+.vite/
+*.tsbuildinfo
+.env
+.env.local
+.env.*.local
+apps/server/wrangler.toml
+PROJECT_DEV.md
+.DS_Store
+Thumbs.db
+src-tauri/target/
+*.log

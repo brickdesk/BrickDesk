@@ -1,0 +1,16 @@
+{
+  "name": "@brickdesk/desktop",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "build:exe": "tauri build --no-bundle",
+    "check:rust": "cargo check --manifest-path src-tauri/Cargo.toml",
+    "typecheck": "node -e \"console.log('@brickdesk/desktop ready')\"",
+    "clean": "node -e \"require('fs').rmSync('src-tauri/target',{recursive:true,force:true})\""
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.4.0"
+  }
+}

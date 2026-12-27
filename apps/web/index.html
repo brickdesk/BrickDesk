@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BrickDesk 拼格 — 一人公司与独立开发者工作台</title>
+    <meta
+      name="description"
+      content="BrickDesk（拼格）是专为一人公司与独立开发者打造的轻量级本地优先工作台，一屏闭环处理今日聚焦、接单尾款、资产续费、流量收入简报、灵感剪藏与复盘。"
+    />
+    <meta
+      name="keywords"
+      content="BrickDesk,拼格,一人公司,独立开发者,工作台,接单管理,资产续费,番茄钟,待办清单,复盘打卡"
+    />
+    <link rel="canonical" href="https://www.brickdesk.cn/" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="BrickDesk 拼格 — 一人公司与独立开发者工作台" />
+    <meta
+      property="og:description"
+      content="拒绝空白画布与复杂配置，开箱即用、全键盘快捷操作，一屏高效处理日常聚焦、接单尾款、资产续费与收支简报。"
+    />
+    <meta property="og:url" content="https://www.brickdesk.cn/" />
+    <script>
+      (function () {
+        try {
+          var mode = localStorage.getItem('brickdesk_theme_mode') || 'system';
+          var isLight =
+            mode === 'light' ||
+            (mode === 'system' &&
+              window.matchMedia &&
+              window.matchMedia('(prefers-color-scheme: light)').matches);
+          var theme = isLight ? 'light' : 'dark';
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.classList.toggle('dark', !isLight);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
